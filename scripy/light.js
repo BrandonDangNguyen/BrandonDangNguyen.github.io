@@ -8,9 +8,7 @@ function surface(element) {
   return {ctx,w,h};
 }
 
-export function atmosphere() {
-  const dust = document.querySelector('#dust');
-  const leaves = document.querySelector('#leaves');
+export function atmosphere(dust = document.querySelector('#dust'), leaves = document.querySelector('#leaves')) {
   let air, pages, motes, glow, showing = false;
   const sprite = document.createElement('canvas');
   sprite.width = sprite.height = 48;
@@ -25,7 +23,8 @@ export function atmosphere() {
   s.fillRect(0,0,48,48);
   const rand = Math.random;
   function resize() {
-    if (air && air.w === dust.clientWidth && air.h === dust.clientHeight && pages.h === leaves.clientHeight) return;
+    if (air && air.w === dust.clientWidth && air.h === dust.clientHeight &&
+        pages.w === leaves.clientWidth && pages.h === leaves.clientHeight) return;
     air = surface(dust);
     pages = surface(leaves);
     const {w,h} = air;
@@ -41,7 +40,14 @@ export function atmosphere() {
       glow.addColorStop(pos,color);
     }
   }
-  new IntersectionObserver(([entry])=>{ showing = entry.isIntersecting; if (showing) silk(0,0); }).observe(leaves);
+  new IntersectionObserver(([entry])=>{
+    showing = entry.isIntersecting;
+    if (showing) {
+      // The film's canvas is initially inside a hidden shot.
+      resize();
+      silk(0,0);
+    }
+  }).observe(leaves);
   // Two shifting fans of gilt edges meet at the spine.
   function silk(t, y) {
     const {ctx:c,w,h} = pages;

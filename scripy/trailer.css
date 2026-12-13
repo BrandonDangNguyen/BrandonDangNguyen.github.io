@@ -1,0 +1,219 @@
+/* Trailer entry points and gilt page detail */
+.jump { white-space: nowrap; gap: .75rem }
+.jump svg { width: 16px; height: 16px; transition: transform .3s var(--ease) }
+.jump:hover svg { transform: scale(1.2) }
+.runtime { color: var(--gold); font-variant-numeric: tabular-nums; letter-spacing: .04em; border-left: 1px solid #fff4; padding-left: .85rem }
+.menu-watch { display: flex; align-items: center; gap: .75rem; width: max-content; color: var(--gold); min-height: 44px }
+.menu-watch svg { width: 15px; height: 15px }
+.menu-watch:hover { color: white }
+.verse::before, .paper {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url("gilt.webp") 62% center / cover no-repeat;
+  mask-image: linear-gradient(transparent,black 26%,black 74%,transparent);
+  opacity: .37;
+}
+@media (max-width: 900px) {
+  .runtime { display: none }
+}
+@media (max-width: 360px) {
+  .jump { font-size: .82rem }
+  .menu-inner { gap: 1.1rem }
+  .continue i { height: 1.9rem }
+}
+@media (max-width: 700px) {
+  .menu-inner { row-gap: 1.4rem }
+}
+@media (max-width: 700px) and (max-height: 640px) and (orientation: portrait) {
+  .menu-inner { padding-block: 2.75rem 1rem; row-gap: .75rem }
+  .menu-inner h2 { margin-bottom: .55rem }
+}
+@media (max-width: 560px) {
+  .verse::before { background-position: 70% center; opacity: .23 }
+}
+@media (max-height: 550px) and (orientation:landscape) {
+  .menu-inner { padding-block: 2.6rem 1.3rem; row-gap: 1rem }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+
+/* The player owns the viewport only after the visitor chooses Watch trailer. */
+#trailer {
+  --edge: max(3.5vw,1.2rem,env(safe-area-inset-left),env(safe-area-inset-right));
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  background: black; color: var(--cream); overflow: hidden; margin: 0; isolation: isolate;
+}
+#trailer::backdrop { background: black; backdrop-filter: none }
+.screen, .shots, .shot { position: absolute; inset: 0; overflow: hidden }
+.screen { user-select: none; touch-action: manipulation }
+.shot {
+  display: grid; place-items: center; align-content: center; isolation: isolate;
+  padding: 7vh 7vw 11vh; text-align: center;
+}
+.film-heading, .film-controls {
+  position: absolute; left: 0; right: 0; padding-inline: var(--edge); z-index: 5;
+  font: .875rem/1 var(--sans); transition: opacity .45s;
+}
+.film-heading {
+  top: 0; display: flex; justify-content: space-between; align-items: center;
+  padding-top: max(2.5vh,.5rem,env(safe-area-inset-top));
+  background: linear-gradient(#0008,transparent); pointer-events: none;
+}
+.film-heading form { pointer-events: auto }
+.film-chapter { display: flex; align-items: center; gap: 1rem; color: var(--gold); transition: opacity .45s }
+.film-chapter span + span { font: 1.3rem var(--serif); letter-spacing: -.03em; color: var(--cream); display: flex; gap: 1rem; align-items: center }
+.film-chapter span + span::before { content: ""; width: 2rem; height: 1px; background: #eac88e80 }
+.film-heading button, .transport button { width: 44px; height: 44px; display: grid; place-items: center; color: var(--cream) }
+.film-heading button:hover, .transport button:hover:enabled { color: var(--gold) }
+.film-heading svg { width: 28px; height: 28px }
+.film-heading .exit-film { margin-right: -10px }
+.film-controls {
+  bottom: 0; padding-bottom: max(1.9vh,env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, #000c 56%, black);
+}
+.quiet .film-controls:not(:hover), .quiet .film-chapter { opacity: 0; pointer-events: none }
+.quiet .exit-film { opacity: .55 }
+.quiet .exit-film:hover, .quiet .exit-film:focus { opacity: 1 }
+.film-track { position: relative; display: flex; align-items: center; height: 32px }
+.chapter-lines { position: absolute; width: 100%; height: 8px; z-index: 1; pointer-events: none }
+.chapter-lines i { position: absolute; width: 1px; background: var(--gold); height: 100%; opacity: .95 }
+.film-track input {
+  --progress: 0%; display: block; margin: 0; width: 100%; height: 36px; cursor: pointer; border-radius: 0;
+  appearance: none; touch-action: none; background: linear-gradient(to right,var(--gold) var(--progress),#ffffff4d var(--progress)) center / 100% 2px no-repeat;
+}
+.film-track input::-webkit-slider-thumb {
+  appearance: none; height: 11px; width: 11px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px #ffe4a477;
+}
+.film-track input::-moz-range-thumb { height: 11px; width: 11px; border: 0; border-radius: 50%; background: var(--gold) }
+.transport { display: flex; margin-inline: -10px; align-items: center }
+.transport svg { width: 22px; height: 22px }
+.film-toggle svg, .film-sound svg { width: 24px; height: 24px }
+.film-time { font-variant-numeric: tabular-nums; margin-left: .65rem; color: #b6ad9f; font-size: .83rem }
+.film-time span { color: var(--cream) }
+.film-sound { margin-left: auto }
+.film-sound[hidden] ~ .expand { margin-left: auto }
+#trailer:not([data-mode=pause]) .icon-pause, #trailer:not([data-mode=resume]) .icon-resume, #trailer:not([data-mode=replay]) .icon-replay,
+.film-sound[aria-pressed=false] .mute, .film-sound[aria-pressed=true] .unmute, .expand.full .maximize, .expand:not(.full) .minimize { display: none }
+
+/* The shots use the same artwork and text as the scroll edition. */
+#trailer .book { height: 100%; top: 0 }
+#trailer .prologue { position: absolute; left: 0; top: 35%; padding: 0 6vw; transform: translateY(-50%) }
+#trailer .titles { display: grid; width: 100% }
+#trailer .titles p { grid-area: 1/1; margin: 0; align-self: center }
+.film-stack, .film-truth, .film-reasons { background: radial-gradient(ellipse 54% 45%,#39261058,transparent) }
+.film-verse { justify-items: start; padding-left: 10vw }
+.film-verse .paper { opacity: .82; z-index: -1; background-position: 75% 50% }
+.film-verse .illuminated { width: 58vw; text-align: left; padding: 0 }
+.film-verse .ornament { justify-content: start }
+.film-verse .ornament::before { display: none }
+.film-verse blockquote { margin-block: 1.75rem 2.5rem; font-size: min(5.2vw,10vh); line-height: 1.1; letter-spacing: -.032em; text-wrap: pretty }
+.film-verse figcaption { color: var(--gold); letter-spacing: .25em }
+#trailer .occasions {
+  display: grid; place-items: center; position: absolute; inset: 0 8% 29%; height: auto;
+  width: auto; transform: none; line-height: 1.06; font-size: min(6.5vw,11vh); letter-spacing: -.035em;
+}
+#trailer .occasions > * { grid-area: 1/1; align-self: center; margin: 0 }
+#trailer .occasions h2 { font-size: 1.15em; letter-spacing: -.04em }
+.film-reveal { background: radial-gradient(ellipse 35% 45% at 50% 45%,#45300f88,transparent); padding-bottom: 14vh }
+.film-reveal .seal { width: min(9vw,13vh); margin-bottom: 3vh }
+.film-reveal .identity .name { font-size: min(19vw,26vh) }
+.film-reveal .identity p { font-size: min(3.2vw,5.5vh) }
+.film-leaves { z-index: -1; top: -5%; mask-image: radial-gradient(ellipse 34% 38% at 50% 56%,transparent 62%,#000 98%) }
+.film-demo { grid-template-columns: minmax(0,1fr); background: radial-gradient(ellipse 52% 44% at 50% 46%,#50351866,transparent) }
+.film-demo > div { width: min(90vw,55rem,120vh); perspective: 1400px }
+.film-demo .small { margin-bottom: 4.5vh; letter-spacing: .22em; color: var(--gold) }
+.film-demo .display { padding: clamp(1rem,3vh,2.3rem) 4vw }
+.film-demo .exercise { padding: 4vh 0 2vh }
+.film-demo .guide { margin-top: 2vh }
+.film-demo .passage { font-size: min(3.35vw,5vh) }
+.film-demo .passage span { border-bottom: 1px solid transparent }
+.film-truth .ornament { margin-bottom: 4vh }
+.film-truth h2 { font-size: min(6.4vw,11vh); letter-spacing: -.047em; line-height: 1.1 }
+.film-note { grid-template-columns: .92fr 1fr; gap: 6vw; text-align: left; padding-inline: 10vw }
+.film-note .study { width: min(100%,53vh); aspect-ratio: 4/5; mask-image: linear-gradient(transparent,#000 18%,#000 80%,transparent) }
+.film-note .study img { mask-image: linear-gradient(90deg,transparent,#000 12%,#000 86%,transparent) }
+.film-note .excerpt { font-size: min(3.55vw,7vh); letter-spacing: -.03em; line-height: 1.15 }
+.film-note .excerpt::before { content: "“" }
+.film-note .excerpt::after { content: "”" }
+.film-note .signature { font-size: min(2.2vw,4.5vh); margin-top: 1.3rem }
+.film-credits { padding: 6vh 4vw 22vh }
+.film-credits .credits h2 { font-size: min(17.5vw,29vh); margin-block: .05em; line-height: 1.12 }
+.film-credits .credits p { font-size: min(2.7vw,5.3vh) }
+.film-credits .credits .development { font-size: min(2.35vw,4.2vh) }
+.film-credits footer { font-style: italic; margin-top: 2vh; font-size: min(2vw,3.6vh); color: var(--cream) }
+.film-credits footer .ornament { margin-bottom: 1vh; transform: scale(.75) }
+.film-end {
+  position: absolute; bottom: max(17vh,6.5rem); left: 0; right: 0; z-index: 3;
+  display: flex; align-items: center; justify-content: center; gap: 1rem; font: .94rem var(--sans);
+}
+.film-end button { border: 1px solid #eac88e77; padding: .88rem 1.5rem; border-radius: 3rem; min-height: 44px }
+.film-end .try-verse, .film-end button:hover { background: var(--gold); color: #261a08 }
+.film-end .try-verse:hover { background: #ffeac7 }
+
+@media (max-width: 760px) and (orientation: portrait), (max-aspect-ratio: 4/5) and (min-width: 761px) {
+  .film-chapter span + span::before { width: 1.2rem }
+  .film-chapter, .film-chapter span + span { gap: .65rem }
+  .film-chapter span + span { font-size: 1.15rem }
+  #trailer .prologue { padding-inline: 4vw; top: 37% }
+  .film-verse { padding-left: 9vw }
+  .film-verse .illuminated { width: 82vw }
+  .film-verse .paper { opacity: .45; background-position: 69% center }
+  .film-verse blockquote { font-size: min(9.5vw,7.5vh) }
+  #trailer .occasions { font-size: min(9vw,6vh); inset: 10% 6% 30% }
+  .film-reveal .seal { width: min(24vw,13vh) }
+  .film-reveal .identity .name { font-size: min(30vw,26vh) }
+  .film-reveal .identity p { font-size: 6.5vw }
+  .film-leaves { mask-image: radial-gradient(ellipse 77% 50% at 50% 55%,transparent 56%,black 96%) }
+  .film-demo .passage { font-size: min(6.35vw,4.7vh); min-height: auto }
+  .film-demo .display { padding: 2.55vh 4vw }
+  .film-demo .exercise { padding: 3.4vh 0 1.4vh }
+  .film-demo .guide { font-size: .875rem }
+  .film-demo .small { font-size: .75rem; letter-spacing: .1em; margin-bottom: 3vh }
+  .film-demo .app-bar { gap: 1.45vh }
+  .film-demo .exercise h3 { margin-bottom: 1.9vh }
+  .film-truth h2 { font-size: min(9.5vw,7.8vh) }
+  .film-note { display: flex; padding-inline: 10vw }
+  .film-note .study { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; opacity: .33 }
+  .film-note .excerpt { font-size: min(9vw,6.5vh) }
+  .film-note .signature { font-size: min(7vw,5.2vh) }
+  .film-credits { padding-bottom: 26vh }
+  .film-credits .credits h2 { margin-block: .36em }
+  .film-credits .credits p { font-size: 6.6vw }
+  .film-credits .credits .development, .film-credits footer { font-size: 5.3vw }
+  .film-end { gap: .6rem; bottom: max(17vh,6.2rem) }
+  .film-end button { font-size: .84rem; padding-inline: .95rem }
+  .film-time { font-size: .75rem; margin-left: .25rem }
+}
+@media (max-width: 380px) {
+  .film-end button { padding-inline: .65rem; font-size: .76rem }
+  .transport button { width: 40px }
+}
+@media (orientation: landscape) and (max-height: 610px) {
+  .film-heading { padding-top: .25rem }
+  .film-controls { padding-bottom: .1rem }
+  .film-track { height: 23px }
+  .shot { padding: 5vh 8vw 12vh }
+  .film-reveal .seal { margin-bottom: 1vh }
+  .film-reveal .identity .name { font-size: 24vh }
+  .film-reveal .identity p { font-size: 5.5vh }
+  .film-verse blockquote { margin-block: 2vh 4vh; font-size: min(5vw,9vh) }
+  .film-demo > div { width: min(65vw,132vh) }
+  .film-demo .app-bar { flex-direction: row; gap: 1rem }
+  .film-demo .modes { width: auto }
+  .film-demo .modes button { font-size: .75rem; min-height: 22px; padding-inline: .6rem }
+  .film-demo .app-logo { font-size: 1.2rem }
+  .film-demo .app-logo img { width: 1.2rem; height: auto }
+  .film-demo .small { margin-bottom: 2.8vh; letter-spacing: .12em }
+  .film-demo .display { padding: 2vh 3vw; border-width: 5px }
+  .film-demo .exercise { padding: 2vh 0 1vh }
+  .film-demo .exercise h3, .film-demo .guide { font-size: .8rem }
+  .film-demo .exercise h3 { margin-bottom: 1vh }
+  .film-demo .passage { min-height: auto; font-size: 5.5vh }
+  .film-demo .guide { margin-top: 1vh }
+  .film-credits { padding: 6vh 0 29vh }
+  .film-credits .credits h2 { font-size: 17vh }
+  .film-credits .credits p { font-size: 5.5vh }
+  .film-credits .credits .development, .film-credits footer { font-size: 4.3vh }
+  .film-credits .development em { display: inline }
+  .film-credits footer .ornament { display: none }
+  .film-end { bottom: 4.5rem }
+  .film-end button { font-size: .81rem; min-height: 36px; padding: .6rem 1rem }
+}

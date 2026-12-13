@@ -1,12 +1,17 @@
-// A quiet, locally synthesized score. Nothing plays until the visitor opts in.
+// The page and the film share one opt-in score. No audio is downloaded.
 export function score(button, activeAct) {
+  const filmButton = document.querySelector('.film-sound');
   const Audio = window.AudioContext || window.webkitAudioContext;
-  if (!Audio) { button.hidden = true; return; }
-  let audio, master, enabled = false, timer, bar = 0;
+  const unavailable = () => { button.hidden = filmButton.hidden = true; };
+  if (!Audio) { unavailable(); return () => {}; }
+
   const chords = [
     [38,45,50,53,57,64], [34,41,50,53,60,65], [41,48,53,57,60,67],
     [36,43,48,52,55,62], [41,48,53,57,60,65]
   ];
+  const melody = [[64,69,65], [65,62,60], [72,69,67,72], [64,67,64], [69,72,77]];
+  let audio, master, timer, bus, generation = 0;
+  let enabled = false, filmAct = null, paused = false, bar = 0;
   function tone(note, volume, start, attack, length, cents = 0) {
     const oscillator = audio.createOscillator();
     const gain = audio.createGain();
@@ -15,53 +20,81 @@ export function score(button, activeAct) {
     gain.gain.setValueAtTime(0, start);
     gain.gain.linearRampToValueAtTime(volume, start + attack);
     gain.gain.exponentialRampToValueAtTime(.00001, start + length);
-    oscillator.connect(gain).connect(master);
+    oscillator.connect(gain).connect(bus);
     oscillator.start(start);
     oscillator.stop(start + length + .1);
     oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
   }
   function phrase() {
-    if (!enabled || document.hidden) return;
-    const notes = chords[activeAct()];
+    if (!enabled || document.hidden || paused) return;
+    const act = filmAct ?? activeAct();
     const now = audio.currentTime;
+    const notes = chords[act];
     notes.forEach((note, i) => {
-      tone(note, .063 / (1 + i * .45), now + .16*i, 3.5, 16);
-      tone(note, .038 / (1 + i * .45), now + .21*i, 4, 16, 4);
+      tone(note, .062 / (1 + i * .45), now + .16*i, 3.5, 16);
+      tone(note, .035 / (1 + i * .45), now + .21*i, 4, 16, 4);
     });
-    const bell = notes[3 + bar++ % 3] + 12;
-    tone(bell, .035, now + .15, .22, 7);
-    tone(bell + 12, .008, now + .15, .09, 3);
-    tone(notes[5] + 7, .012, now + 2.3, .33, 5);
+    const motif = melody[act];
+    const count = filmAct === null ? 1 : motif.length;
+    for (let i = 0; i < count; i++) {
+      const note = motif[(i + bar) % motif.length];
+      const beat = now + .18 + [0,1.8,3.1,4.4][i];
+      const strength = .044 / (1 + i*.35);
+      tone(note, strength, beat, .09, 7);
+      tone(note+12, strength*.23, beat, .045, 3);
+      tone(note+19, strength*.11, beat, .025, 1.9);
+      tone(note, strength*.20, beat+.49, .11, 4, -2);
+    }
+    bar++;
     timer = setTimeout(phrase, 6500);
+  }
+  function label() {
+    for (const el of [button,filmButton]) el.setAttribute('aria-pressed',String(enabled));
+    button.querySelector('#sound-state').textContent = enabled ? 'on' : 'off';
+    filmButton.title = enabled ? 'Mute' : 'Sound on';
   }
   async function update() {
     clearTimeout(timer);
+    const request = ++generation;
     if (!audio) return;
-    if (enabled && !document.hidden) {
+    if (bus) {
+      const previous = bus;
+      previous.gain.setTargetAtTime(0, audio.currentTime, .07);
+      setTimeout(() => previous.disconnect(), 460);
+      bus = null;
+    }
+    if (enabled && !document.hidden && !paused) {
       try {
         await audio.resume();
-        if (!enabled || document.hidden) return;
-        master.gain.setTargetAtTime(.44, audio.currentTime, .48);
+        if (request !== generation) return;
+        bus = audio.createGain();
+        bus.connect(master);
         phrase();
-      } catch { enabled = false; }
+      } catch { enabled = false; label(); }
     } else {
-      master.gain.setTargetAtTime(0, audio.currentTime, .08);
       timer = setTimeout(() => audio.suspend(), 480);
     }
-    button.setAttribute('aria-pressed',String(enabled));
-    button.querySelector('#sound-state').textContent = enabled ? 'on' : 'off';
   }
-  button.onclick = () => {
+  function toggle() {
     if (!audio) {
       try {
         audio = new Audio();
         master = audio.createGain();
-        master.gain.value = 0;
+        master.gain.value = .43;
         master.connect(audio.destination);
-      } catch { button.hidden = true; return; }
+      } catch { unavailable(); return; }
     }
     enabled = !enabled;
+    label();
+    update();
+  }
+  button.onclick = filmButton.onclick = toggle;
+  document.addEventListener('visibilitychange', update);
+  return (index,hold) => {
+    if (filmAct === index && paused === hold) return;
+    filmAct = index;
+    paused = hold;
+    bar = 0;
     update();
   };
-  document.addEventListener('visibilitychange', update);
 }

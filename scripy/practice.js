@@ -23,6 +23,8 @@ export function compare(verse, answer) {
   return {missing, extra};
 }
 
+export const hints = [1,4,7,12,14,2,6,10,11,13];
+
 export function practice() {
   const demo = document.querySelector('.tablet');
   const passage = demo.querySelector('.passage');
@@ -33,7 +35,6 @@ export function practice() {
   const next = demo.querySelector('.primary');
   const back = demo.querySelector('.secondary');
   const modes = [...demo.querySelectorAll('.modes button')];
-  const hints = [1,4,7,12,14,2,6,10,11,13];
   let stage = 'read';
 
   function draw(hidden = [], missing = new Set()) {

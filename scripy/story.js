@@ -1,6 +1,7 @@
-import { practice } from './practice.js';
-import { score } from './score.js';
-import { atmosphere } from './light.js';
+import { trailer } from './trailer.js';
+import { practice } from './practice.js?v=2';
+import { score } from './score.js?v=2';
+import { atmosphere } from './light.js?v=2';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -23,6 +24,7 @@ const reflections = $$('.refrain p');
 const layers = [$('.mountains'),$('.study img'),$('.last-light'),$('.tablet')];
 const identity = $('.identity');
 const menu = $('#menu');
+const player = $('#trailer');
 const journal = $('#journey');
 const motion = $('#motion');
 const duration = 15;
@@ -166,7 +168,7 @@ window.addEventListener('pointermove',event=>{
 function tick(now) {
   const delta = last ? Math.min((now-last)/1000, .33) : 0;
   last = now;
-  if (cinema && !document.hidden && !menu.open && !journal.open && !(introVisible && paused)) {
+  if (cinema && !document.hidden && !menu.open && !journal.open && !player.open && !(introVisible && paused)) {
     clock += delta;
     pointer.x += (target.x-pointer.x)*delta*3;
     pointer.y += (target.y-pointer.y)*delta*3;
@@ -257,6 +259,6 @@ for (const link of $$('a[href^="#"]')) {
   });
 }
 practice();
-score($('.sound'),()=>act);
+trailer(score($('.sound'),()=>act),()=>cinema);
 root.classList.add('ready');
 setMotion(!reduced.matches);
