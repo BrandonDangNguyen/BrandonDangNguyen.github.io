@@ -9,6 +9,12 @@
   <!-- GSAP -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    @media (max-width: 740px) {
+      .navInner { flex-wrap: wrap; gap: 8px 20px; }
+      .navLinks { flex-wrap: wrap; gap: 6px 14px; font-size: .875rem; }
+    }
+  </style>
 </head>
 <body>
 
@@ -21,6 +27,7 @@
         <a href="index.html" class="navLink">Home</a>
         <a href="blog.html" class="navLink navActive">Blog</a>
         <a href="mn-ethiopia.html" class="navLink">MN Ethiopia</a>
+        <a href="/scripy/" class="navLink">Scripy</a>
         <a href="index.html#about" class="navLink">About</a>
         <a href="index.html#contact" class="navLink">Contact</a>
       </nav>

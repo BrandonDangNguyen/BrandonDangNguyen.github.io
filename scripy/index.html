@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Scripy · Scripture. Written on your heart. | SteadfastNguyen</title>
+  <meta name="description" content="A first look at Scripy, a Bible memorization tool in development. Read Psalm 119:11 and try recalling it from memory.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://steadfastnguyen.com/scripy/">
+  <meta property="og:url" content="https://steadfastnguyen.com/scripy/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Introducing Scripy">
+  <meta property="og:description" content="Scripture. Written on your heart.">
+  <meta property="og:image" content="https://steadfastnguyen.com/scripy/pages.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Scripy development notes" href="feed.xml">
+  <link rel="preload" href="fonts/CormorantGaramond_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/CormorantGaramond_400Regular_Italic.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" as="image" href="pages.webp">
+  <link rel="stylesheet" href="cinema.css">
+  <script type="module" src="story.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="star" viewBox="0 0 40 48">
+      <path fill="currentColor" d="M20 0C21 20 22.5 22.5 40 24 22.5 25.5 21 28 20 48 19 28 17.5 25.5 0 24 17.5 22.5 19 20 20 0Z"/>
+      <path fill="currentColor" opacity=".7" d="m9 13 11 9 11-9-9 11 9 11-11-9-11 9 9-11Z"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24">
+      <path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="1.4"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#reveal">Skip to Scripy</a>
+  <div class="atmosphere" aria-hidden="true"><canvas id="dust"></canvas></div>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="SteadfastNguyen, home"><span aria-hidden="true">§</span>SteadfastNguyen</a>
+    <div class="tools js-only">
+      <button class="sound small" type="button" aria-pressed="false" aria-label="Ambient sound">
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Sound <span id="sound-state">off</span></span>
+      </button>
+      <button class="open-menu small" type="button" aria-haspopup="dialog" aria-controls="menu" aria-label="Open menu">
+        <span>Menu</span><i aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+  <nav class="markers js-only" aria-label="Story navigation">
+    <a href="#opening" aria-current="location"><span>The Opening</span></a>
+    <a href="#purpose"><span>The Purpose</span></a>
+    <a href="#reveal"><span>The Reveal</span></a>
+    <a href="#more"><span>More Than an App</span></a>
+    <a href="#finale"><span>The Finale</span></a>
+  </nav>
+  <main>
+    <section id="opening" class="act opening" aria-label="The Opening" tabindex="-1">
+      <div class="book" aria-hidden="true"><img src="pages.webp" width="1923" height="818" alt="" fetchpriority="high"></div>
+      <div class="prologue">
+        <div class="ornament" aria-hidden="true"><svg><use href="#star"/></svg></div>
+        <div class="titles">
+          <p><span>We have unprecedented</span> <span>access to <em>Scripture.</em></span></p>
+          <p><span>But how much of it do</span> <span>we actually <em>remember?</em></span></p>
+          <p><span>What if we could</span> <span><em>change that?</em></span></p>
+        </div>
+      </div>
+      <div class="opening-controls">
+        <div class="playback">
+          <button class="play js-only" type="button" aria-label="Pause opening" data-mode="pause">
+            <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor">
+              <circle cx="24" cy="24" r="22" opacity=".4"/>
+              <circle class="elapsed" cx="24" cy="24" r="22" transform="rotate(-90 24 24)" pathLength="1"/>
+              <path class="pause" stroke-width="2.5" d="M21 18v12m6-12v12"/>
+              <path class="resume" d="M20 17v14l11-7Z" fill="currentColor" stroke="none"/>
+              <path class="replay" stroke-width="1.6" d="M17 22a7.5 7.5 0 1 1 1 7M17 17v5h5"/>
+            </svg>
+          </button>
+          <div class="act-name"><span class="small">Act I</span><i></i><span>The Opening</span></div>
+        </div>
+        <a href="#purpose" class="continue small">Scroll to explore<i aria-hidden="true"></i></a>
+        <a href="#reveal" class="jump small">Skip to reveal<svg aria-hidden="true" viewBox="0 0 20 16"><path d="M2 2.2 11.5 8 2 13.8ZM15 2h1v12h-1Z" fill="currentColor"/></svg></a>
+      </div>
+    </section>
+
+    <section id="purpose" class="act purpose" aria-label="The Purpose" tabindex="-1">
+      <div class="manifesto track">
+        <div class="scene pin">
+          <h2 class="stack">
+            <span>Not just opened.</span>
+            <span>Not just read.</span>
+            <em>Remembered.</em>
+          </h2>
+        </div>
+      </div>
+      <figure class="verse scene">
+        <div class="illuminated" data-enter>
+          <div class="ornament" aria-hidden="true"><svg><use href="#star"/></svg></div>
+          <blockquote>“Thy word have I hid in <em>mine heart,</em> that I might not sin against thee.”</blockquote>
+          <figcaption class="small">Psalm 119:11 <span>·</span> KJV</figcaption>
+        </div>
+      </figure>
+      <div class="vistas track">
+        <div class="pin scene">
+          <div class="mountains" aria-hidden="true"><img src="dawn.webp" alt="" loading="lazy"></div>
+          <div class="occasions">
+            <p>For the moments of <em>temptation.</em></p>
+            <p>For the seasons of <em>suffering.</em></p>
+            <p>For the conversations you never saw coming.</p>
+            <p>For the days when you need truth more than anything else.</p>
+          </div>
+          <h2>Carry the Word <em>with you.</em></h2>
+        </div>
+      </div>
+    </section>
+
+    <section id="reveal" class="act reveal" aria-label="The Reveal" tabindex="-1">
+      <div class="unveiling scene">
+        <canvas id="leaves" aria-hidden="true"></canvas>
+        <div class="identity">
+          <div class="seal"><img src="mark.svg" alt="" width="120" height="132"></div>
+          <h1><span class="small">Introducing</span> <span class="name">Scripy<span>.</span></span></h1>
+          <p>Scripture. <em>Written on your heart.</em></p>
+        </div>
+      </div>
+      <div class="experience" id="preview" tabindex="-1">
+        <div class="invite" data-enter>
+          <div class="ornament" aria-hidden="true"><svg><use href="#star"/></svg></div>
+          <p>Scripy is a Bible memorization tool in development. My hope is to help Christians make a daily habit of hiding God’s Word in their hearts.</p>
+        </div>
+        <div class="demo js-only">
+          <h2 id="try" class="small">Interactive design preview</h2>
+          <section class="tablet" aria-labelledby="try">
+            <div class="display">
+              <div class="app-bar">
+                <div class="app-logo"><img src="mark.svg" width="30" height="33" alt="">Scripy</div>
+                <div class="modes" role="group" aria-label="Practice mode">
+                  <button type="button" aria-pressed="true">Read</button>
+                  <button type="button" aria-pressed="false">Practice</button>
+                  <button type="button" aria-pressed="false">Recall</button>
+                </div>
+              </div>
+              <div class="exercise">
+                <h3>Psalm 119:11 <span>· KJV</span></h3>
+                <p class="passage">Thy word have I hid in mine heart, that I might not sin against thee.</p>
+                <textarea hidden rows="4" maxlength="350" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Type Psalm 119:11 from memory" placeholder="Type the verse from memory…"></textarea>
+                <p class="guide" role="status">Read the verse aloud. When you’re ready, hide a few words.</p>
+              </div>
+              <div class="actions">
+                <button class="secondary" type="button" hidden></button>
+                <button class="primary" type="button">Hide words</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="more" class="act more" aria-label="More Than an App" tabindex="-1">
+      <div class="meditation track">
+        <div class="scene pin">
+          <div class="refrain">
+            <p>This isn’t about collecting verses.</p>
+            <p>It isn’t about maintaining a streak.</p>
+            <p>It isn’t about completing another task.</p>
+          </div>
+          <h2>It’s about <em>knowing His Word.</em><br>And carrying His truth wherever you go.</h2>
+        </div>
+      </div>
+      <article class="letter" id="letter" tabindex="-1" aria-labelledby="letter-title">
+        <div class="study"><img src="desk.webp" alt="" width="1122" height="1402" loading="lazy"></div>
+        <div class="letter-text" data-enter>
+          <h2 class="small" id="letter-title">A note from Brandon</h2>
+          <p>I can usually find a verse if you give me a minute and my phone. But when a friend tells me he’s hurting, I want to be able to sit with him, listen, and pray the words of Scripture with him.</p>
+          <p>In Colossians 3:16, Paul calls us to let the word of Christ dwell in us richly. What strikes me is what comes next. We’re to teach and admonish one another. The words I learn in the quiet of my room might be the very words a brother needs to hear.</p>
+          <p>That’s why I’m building Scripy here at Steadfast Nguyen. I need this practice too. My prayer is that as we learn His Word together, we’ll grow in our love for Christ and for one another.</p>
+          <p class="signature">Brandon Nguyen</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="finale" class="act finale scene" aria-label="The Finale" tabindex="-1">
+      <div class="last-light" aria-hidden="true"></div>
+      <div class="credits" data-enter>
+        <p>A new way to hide His Word in your heart.</p>
+        <h2>SCRIPY</h2>
+        <p class="development">Currently in development. <em>Coming soon.</em></p>
+        <a href="feed.xml" class="follow">Follow the Journey</a>
+      </div>
+      <footer><div class="ornament" aria-hidden="true"><svg><use href="#star"/></svg></div>To God alone be the glory.</footer>
+    </section>
+  </main>
+
+  <dialog id="menu" aria-label="Menu">
+    <form method="dialog"><button aria-label="Close menu" class="close"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+    <div class="menu-inner">
+      <nav aria-labelledby="chapters">
+        <h2 class="small" id="chapters">Scripy</h2>
+        <a href="#opening"><span>I</span>The Opening</a>
+        <a href="#purpose"><span>II</span>The Purpose</a>
+        <a href="#reveal"><span>III</span>The Reveal</a>
+        <a href="#more"><span>IV</span>More Than an App</a>
+        <a href="#finale"><span>V</span>The Finale</a>
+      </nav>
+      <nav class="site-nav" aria-labelledby="steadfast">
+        <h2 class="small" id="steadfast">SteadfastNguyen</h2>
+        <a href="/">Home</a>
+        <a href="/blog.html">Writings</a>
+        <a href="/#scripture">Scripture Index</a>
+        <a href="/#topics">Topics</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+      <button id="motion" type="button" aria-pressed="false">Reduce motion</button>
+    </div>
+  </dialog>
+  <dialog id="journey" aria-labelledby="updates-title">
+    <form method="dialog"><button class="close" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+    <img src="mark.svg" alt="" width="50" height="55">
+    <h2 id="updates-title">Follow the Journey</h2>
+    <p>Add Scripy’s <a href="feed.xml">Atom feed</a> to your feed reader to follow development notes from Brandon.</p>
+    <div class="feed"><input readonly aria-label="Feed URL" value="https://steadfastnguyen.com/scripy/feed.xml"><button type="button" aria-live="polite">Copy link</button></div>
+    <div class="entry">
+      <span class="small">First note</span>
+      <a href="#letter">Why I’m building Scripy</a>
+    </div>
+  </dialog>
+</body>
+</html>

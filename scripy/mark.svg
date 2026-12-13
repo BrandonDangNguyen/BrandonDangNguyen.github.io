@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 132" role="img" aria-label="Scripy">
+  <defs>
+    <linearGradient id="foil" x1=".15" x2=".78" y1=".15" y2=".9">
+      <stop stop-color="#ad773e"/><stop offset=".23" stop-color="#f9d691"/>
+      <stop offset=".44" stop-color="#fff5d9"/><stop offset=".69" stop-color="#c48e4d"/>
+      <stop offset=".9" stop-color="#ffdf9c"/><stop offset="1" stop-color="#eabd74"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#foil)">
+    <path d="M90 21C65 7 26 18 26 44c0 18 18 27 35 36 15 8 22 15 19 24-4 16-32 21-50 6l-6-15-4 18c27 19 73 9 75-18 1-17-14-26-34-37-11-6-23-12-21-24 3-14 26-18 40-9l5 13z"/>
+    <path d="M10 51C17 65 51 77 61 93c-15-9-37-10-51-21zm100-16C105 50 88 50 76 61c8 3 11 6 15 10 6-5 14-7 19-16z"/>
+    <path d="M3 65c15 23 45 15 65 35C45 87 20 93 3 77zm114-9c-4 11-15 12-23 18l4 6c9-4 15-7 19-12Z"/>
+    <path d="M101 6c.8 14 2 16 13 17-11 1-12.2 3-13 17-1-14-2-16-13-17 11-1 12-3 13-17Z"/>
+  </g>
+</svg>

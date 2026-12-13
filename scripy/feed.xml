@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Scripy · Development notes</title>
+  <id>https://steadfastnguyen.com/scripy/feed.xml</id>
+  <link href="https://steadfastnguyen.com/scripy/" />
+  <link rel="self" href="https://steadfastnguyen.com/scripy/feed.xml" />
+  <updated>2026-12-13T08:00:00Z</updated>
+  <author><name>Brandon Nguyen</name></author>
+  <entry>
+    <title>Why I’m building Scripy</title>
+    <id>https://steadfastnguyen.com/scripy/#letter</id>
+    <link href="https://steadfastnguyen.com/scripy/#letter" />
+    <updated>2026-12-13T08:00:00Z</updated>
+    <summary>The words I learn in the quiet of my room might be the very words a brother needs to hear. A note on Colossians 3:16 and a first design preview with Psalm 119:11.</summary>
+  </entry>
+</feed>
