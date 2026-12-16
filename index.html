@@ -36,7 +36,21 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   >
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&amp;display=swap">
   <style>
+    .featured-scripture {
+      margin: 1.5rem 0;
+      background: #112842;
+      border: 1px solid #345876;
+      padding: clamp(20px, 4vw, 40px);
+    }
+    .featured-scripture p {
+      margin: 0 0 1rem;
+      font: 400 1.375rem/1.75 'Crimson Pro', Georgia, serif;
+      color: #e2eff9;
+    }
+    .featured-scripture strong { color: #c2f6ed; font-weight: 600; }
+    .featured-scripture cite { display: block; color: #9fe4dc; font: 600 1rem/1.5 Inter, sans-serif; text-align: right; }
     *, *::before, *::after { transition: none !important; animation: none !important; }
     .featured-post, .featured-devo, .featured-excerpt { opacity: 1; transform: none; will-change: auto; }
     .devo:hover, .read-more:hover::after, .dark-mode-toggle:hover { transform: none; }
@@ -68,6 +82,10 @@
         <div class="featured-excerpt">
           <p>After hours of tossing and turning, I check my phone and it’s 12:47 AM… 🥲🥲🥲 Noooooooo! Yet, as I struggle to sleep, I think about God, who never sleeps!! 🥹</p>
         </div>
+        <blockquote class="featured-scripture">
+          <p><strong>28 </strong>“Come to me, all who labor and are heavy laden, and I will give you rest. <strong>29 </strong>Take my yoke upon you, and learn from me, for I am gentle and lowly in heart, and you will find rest for your souls. <strong>30 </strong>For my yoke is easy, and my burden is light.”</p>
+          <cite>Matthew 11:28–30</cite>
+        </blockquote>
         <a href="/the-god-who-never-sleeps" class="btn btn-primary">Read Featured</a>
       </article>
     </section>
