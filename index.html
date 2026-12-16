@@ -1,286 +1,447 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SteadfastNguyen — Notes on Scripture & Theology</title>
-  <meta name="description" content="A theological commonplace book by Brandon Nguyen: personal notes on Scripture, theology, interpretation, and the questions he can't quite leave alone.">
-  <meta name="theme-color" content="#f2efe8">
-  <link rel="canonical" href="https://steadfastnguyen.com/">
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal devotional blog by Brandon Nguyen sharing spiritual insights and reflections">
+  <meta name="keywords" content="devotional, Christian blog, faith, spiritual growth, Brandon Nguyen">
+  <meta name="author" content="Brandon Nguyen">
 
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SteadfastNguyen">
-  <meta property="og:title" content="SteadfastNguyen — Notes on Scripture & Theology">
-  <meta property="og:description" content="A theological commonplace book by Brandon Nguyen.">
-  <meta property="og:url" content="https://steadfastnguyen.com/">
-  <meta property="og:image" content="https://steadfastnguyen.com/og.jpg">
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="images/favicon/site.webmanifest">
+  <link rel="shortcut icon" href="images/favicon/favicon.ico">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="Devotions by Brandon Nguyen">
+  <meta property="og:description" content="Personal devotional blog sharing spiritual insights and reflections">
+  <meta property="og:image" content="og-image.jpg">
+  <meta property="og:url" content="https://brandondangnguyen.github.io">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SteadfastNguyen — Notes on Scripture & Theology">
-  <meta name="twitter:description" content="A theological commonplace book by Brandon Nguyen.">
-  <meta name="twitter:image" content="https://steadfastnguyen.com/og.jpg">
 
-  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon/favicon-96x96.png">
-  <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png">
+  <title>Devotions by Brandon Nguyen</title>
+  <link rel="stylesheet" href="styles.css?v=20250502">
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add('has-js');</script>
-  <link rel="stylesheet" href="home.css">
-  <script src="home.js" defer></script>
-
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Blog",
-      "name": "SteadfastNguyen",
-      "url": "https://steadfastnguyen.com/",
-      "description": "A theological commonplace book: personal notes on Scripture, theology, and biblical interpretation.",
-      "author": {
-        "@type": "Person",
-        "name": "Brandon Nguyen"
-      }
-    }
-  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&display=swap"
+    rel="stylesheet"
+  >
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <div class="reading-line" aria-hidden="true"><span data-reading-line></span></div>
-
-  <header class="masthead" data-header>
-    <div class="masthead__inner">
-      <a class="wordmark" href="index.html" aria-label="SteadfastNguyen, home">
-        <span class="wordmark__detail" aria-hidden="true">§</span>
-        <span>SteadfastNguyen</span>
-      </a>
-
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
-        <span class="menu-toggle__label">Menu</span>
-        <span class="menu-toggle__lines" aria-hidden="true"></span>
-      </button>
-
-      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
-        <a href="blog.html">Writings</a>
-        <a href="#scripture">Scripture Index</a>
-        <a href="#topics">Topics</a>
-        <a href="/scripy/" data-search-item data-title="Scripy" data-topic="Bible memorization" data-scripture="Psalm 119:11" data-url="/scripy/">Scripy</a>
-        <a href="about.html">About</a>
-        <button class="search-toggle" type="button" aria-label="Search writings" aria-haspopup="dialog">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
-        </button>
+  <header class="site-header">
+    <div class="container header-container">
+      <h1 class="site-title"><a href="/">Brandon Nguyen</a></h1>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/" aria-current="page">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
       </nav>
     </div>
   </header>
-
-  <main id="main-content">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__rule" aria-hidden="true">
-        <span>Vol. I · No. 01</span>
-        <span>Los Angeles · MMXXVI</span>
-      </div>
-
-      <div class="hero__grid">
-        <div class="hero__title-wrap">
-          <p class="eyebrow">A personal theology notebook</p>
-          <h1 id="hero-title">Steadfast<span>Nguyen</span></h1>
+  <main class="container main-grid">
+    <section class="featured-post animate-in">
+      <h2 class="section-title">Featured Post</h2>
+      <article class="devo featured-devo">
+        <header class="devo-header">
+          <h2><a href="/spring-retreat">Spring Retreat 2025</a></h2>
+          <div class="post-meta">
+            <p>May 2025 · Faith That Endures</p>
+          </div>
+        </header>
+        <div class="featured-excerpt">
+          <p>Join me as we explore the nature of faith through Hebrews 11. Three sessions and an interactive Q&A will help us understand what true, biblical faith looks like in the Christian life.</p>
         </div>
-
-        <div class="hero__intro">
-          <p class="hero__dek">Notes on Scripture, theology, and the questions I can’t quite leave alone.</p>
-          <p class="hero__byline">A theological commonplace book<br>by Brandon Nguyen.</p>
-          <a class="text-link" href="blog.html">Begin reading <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-
-      <div class="hero__footer">
-        <p>Observe</p><i aria-hidden="true"></i><p>Consider</p><i aria-hidden="true"></i><p>Remember</p>
-      </div>
-      <p class="hero__margin-note" aria-hidden="true">Ad fontes · to the sources</p>
-    </section>
-
-    <section class="section featured" aria-labelledby="featured-title" data-reveal>
-      <div class="section-marker"><span>01</span><p>Featured thought</p></div>
-
-      <article class="featured-story" data-search-item data-title="Crucifying the Fear of Man" data-topic="Christian Living" data-scripture="Proverbs 29:25" data-url="FearofGod.html">
-        <div class="featured-story__meta">
-          <p class="kicker">Christian Living · Proverbs 29:25</p>
-          <p><time datetime="2025-05-20">May 20, 2025</time><span aria-hidden="true"> · </span>8 min read</p>
-        </div>
-
-        <div class="featured-story__body">
-          <h2 id="featured-title"><a href="FearofGod.html">Crucifying the Fear of Man</a></h2>
-          <p>The approval of others can become a quiet master. A personal reflection on insecurity, self-righteousness, and learning to live before the face of God.</p>
-          <a class="story-link" href="FearofGod.html">Read the reflection <span aria-hidden="true">→</span></a>
-        </div>
-
-        <div class="featured-story__folio" aria-hidden="true">I</div>
+        <a href="/spring-retreat" class="btn btn-primary">View Sessions</a>
       </article>
     </section>
 
-    <section class="section thoughts" aria-labelledby="thoughts-title">
-      <header class="section-heading" data-reveal>
-        <div class="section-marker"><span>02</span><p>Current entries</p></div>
-        <div class="section-heading__line">
-          <h2 id="thoughts-title">Recently on<br><em>my mind</em></h2>
-          <p>Exegetical observations, theological questions, and a few things I’m still turning over.</p>
+    <section class="other-posts">
+      <div class="search-container">
+        <label for="post-search" class="visually-hidden">Search posts</label>
+        <div class="search-input-wrapper">
+          <input 
+            type="search" 
+            id="post-search" 
+            class="search-input" 
+            placeholder="Search posts..." 
+            aria-controls="posts-grid"
+          >
+          <button type="button" id="clear-search" class="clear-search" aria-label="Clear search">
+            <span aria-hidden="true">&times;</span>
+          </button>
         </div>
-      </header>
-
-      <div class="thoughts-grid">
-        <article class="thought thought--lead" data-reveal data-search-item data-title="Seeking God's Approval, Not Man's" data-topic="Galatians · Gospel" data-scripture="Galatians 1:1–10" data-url="galatians-1-1-10.html">
-          <a href="galatians-1-1-10.html" aria-label="Read Seeking God's Approval, Not Man's">
-            <div class="thought__number" aria-hidden="true">01</div>
-            <div class="thought__meta"><span>Galatians · Gospel</span><span>May 6, 2025</span></div>
-            <h3>Seeking God’s Approval, Not Man’s</h3>
-            <p>Paul’s severe warning against another gospel—and the revealing question beneath it: whose approval are we after?</p>
-            <div class="thought__footer"><span>Galatians 1:1–10</span><span>10 min read</span><b aria-hidden="true">↗</b></div>
-          </a>
-        </article>
-
-        <article class="thought thought--compact" data-reveal data-search-item data-title="The Gentleness of the Gospel" data-topic="Ministry" data-scripture="1 Thessalonians 2:1–12" data-url="1thessalonians-2-1-12.html">
-          <a href="1thessalonians-2-1-12.html" aria-label="Read The Gentleness of the Gospel">
-            <div class="thought__number" aria-hidden="true">02</div>
-            <div class="thought__meta"><span>Ministry</span><span>May 11, 2025</span></div>
-            <h3>The Gentleness of the Gospel</h3>
-            <div class="thought__footer"><span>1 Thessalonians 2:1–12</span><span>9 min</span><b aria-hidden="true">↗</b></div>
-          </a>
-        </article>
-
-        <article class="thought thought--compact thought--tinted" data-reveal data-search-item data-title="A Living Hope and an Imperishable Inheritance" data-topic="Soteriology" data-scripture="1 Peter 1:3–5" data-url="1peter1-3-5.html">
-          <a href="1peter1-3-5.html" aria-label="Read A Living Hope and an Imperishable Inheritance">
-            <div class="thought__number" aria-hidden="true">03</div>
-            <div class="thought__meta"><span>Soteriology</span><span>April 26, 2025</span></div>
-            <h3>A Living Hope and an Imperishable Inheritance</h3>
-            <div class="thought__footer"><span>1 Peter 1:3–5</span><span>6 min</span><b aria-hidden="true">↗</b></div>
-          </a>
-        </article>
-
-        <article class="thought thought--wide" data-reveal data-search-item data-title="Faith Refined Through Fire" data-topic="Sanctification" data-scripture="1 Peter 1:6–9" data-url="1peter1-6-9.html">
-          <a href="1peter1-6-9.html" aria-label="Read Faith Refined Through Fire">
-            <div class="thought__number" aria-hidden="true">04</div>
-            <div class="thought__content">
-              <div class="thought__meta"><span>Sanctification</span><span>April 29, 2025</span></div>
-              <h3>Faith Refined Through Fire</h3>
+      </div>
+      <h2 class="section-title">More Posts</h2>
+      <div id="posts-grid" class="posts-grid" aria-live="polite">
+        <article class="devo animate-in">
+          <header class="devo-header">
+            <h2><a href="/FearofGod">Crucifying the Fear of Man</a></h2>
+            <div class="post-meta">
+              <p>May 20, 2025 · 5 min read</p>
             </div>
-            <p>Trials do not make faith precious; they reveal the precious faith God is already preserving.</p>
-            <div class="thought__footer"><span>1 Peter 1:6–9</span><span>7 min read</span><b aria-hidden="true">↗</b></div>
-          </a>
+          </header>
+          <div class="post-excerpt">
+            <p>In this post, I share my inner struggles with the fear of man—a subtle yet pervasive temptation to seek the approval of others rather than that of God Himself. Join me as I reveal my convictions and self-reflections in the pursuit of crucifying this fear, that I might walk away with a deeper, reverent fear of the Lord.</p>
+          </div>
+          <a href="/FearofGod" class="read-more">Read More</a>
         </article>
-      </div>
-    </section>
 
-    <section class="scripture" id="scripture" aria-labelledby="scripture-title">
-      <div class="scripture__inner">
-        <header class="scripture__header" data-reveal>
-          <div class="section-marker section-marker--light"><span>03</span><p>Scripture index</p></div>
-          <h2 id="scripture-title">From the margins<br>of <em>my Bible</em></h2>
-          <p>Browse the writings by the passages that prompted them—the questions, connections, and observations that began in the margin.</p>
-          <a class="text-link text-link--light" href="blog.html">Browse all writings <span aria-hidden="true">→</span></a>
-        </header>
+        <article class="devo animate-in">
+          <header class="devo-header">
+            <h2><a href="/ephesians-3-1-13">Ephesians 3:1-13</a></h2>
+            <div class="post-meta">
+              <p>May 16, 2025 · 2.5 min read</p>
+            </div>
+          </header>
+          <div class="post-excerpt">
+            <p>Paul reveals the mystery of the Gospel: the inclusion of the Gentiles into the New Covenant.</p>
+          </div>
+          <a href="/ephesians-3-1-13" class="read-more">Read More</a>
+        </article>
 
-        <div class="scripture-index" data-reveal>
-          <ol>
-            <li><a href="Proverbs7.html"><span>Proverbs</span><i></i><b>01</b></a></li>
-            <li><a href="galatians-1-1-10.html"><span>Galatians</span><i></i><b>01</b></a></li>
-            <li><a href="ephesians-3-1-13.html"><span>Ephesians</span><i></i><b>01</b></a></li>
-          </ol>
-          <ol start="4">
-            <li><a href="1thessalonians-2-1-12.html"><span>1 Thessalonians</span><i></i><b>01</b></a></li>
-            <li><a href="1peter1-2.html"><span>1 Peter</span><i></i><b>03</b></a></li>
-            <li><a href="Revelation%201.html"><span>Colossians</span><i></i><b>01</b></a></li>
-          </ol>
-          <p class="scripture-index__key"><span>No.</span> writings indexed by biblical book</p>
+        <article class="devo animate-in">
+          <header class="devo-header">
+            <h2><a href="/1thessalonians-2-1-12">1 Thessalonians 2:1-12</a></h2>
+            <div class="post-meta">
+              <p>May 11, 2025 · 2.5 min read</p>
+            </div>
+          </header>
+          <div class="post-excerpt">
+            <p>Paul expresses his deep sense of responsibility in proclaiming the Gospel, his unwavering care for the Thessalonians, and his constant exhortation that they walk worthy of the calling they have received.</p>
+          </div>
+          <a href="/1thessalonians-2-1-12" class="read-more">Read More</a>
+        </article>
+        
+        <article class="devo animate-in">
+          <header class="devo-header">
+            <h2><a href="/galatians-1-1-10">Galatians 1:1‑10</a></h2>
+            <div class="post-meta">
+              <p>May 6, 2025 · 2 min read</p>
+            </div>
+          </header>
+          <div class="post-excerpt">
+            <p>Paul introduces himself as an apostle of Christ in his letter to the churches of Galatia. He warns the Galatians of the dangers of turning to a false and distorted gospel, emphasizing the serious consequences for those who preach such a gospel.</p>
+          </div>
+          <a href="/galatians-1-1-10" class="read-more">Read More</a>
+        </article>
+        
+        <article class="devo animate-in">
+          <header class="devo-header">
+            <h2><a href="/1peter1-6-9">1 Peter 1:6‑9</a></h2>
+            <div class="post-meta">
+              <p>April 29, 2025 · 2 min read</p>
+            </div>
+          </header>
+          <div class="post-excerpt">
+            <p>In this passage, Peter reminds believers that even though they face various trials, these momentary afflictions are refining their faith like gold in fire. Our genuine faith will result in praise, glory, and honor when Jesus Christ is revealed.</p>
+          </div>
+          <a href="/1peter1-6-9" class="read-more">Read More</a>
+        </article>
+        
+        <article class="devo animate-in">
+          <header class="devo-header">
+            <h2><a href="/1peter1-3-5">1 Peter 1:3‑5</a></h2>
+            <div class="post-meta">
+              <p>April 26, 2025 · 1.5 min read</p>
+            </div>
+          </header>
+          <div class="post-excerpt">
+            <p>Peter begins his letter with praise to God for the living hope we have through Christ's resurrection. Our inheritance is kept in heaven, secure and imperishable, as we're guarded by God's power.</p>
+          </div>
+          <a href="/1peter1-3-5" class="read-more">Read More</a>
+        </article>
+        
+        <article class="devo animate-in">
+          <header class="devo-header">
+            <h2><a href="/1peter1-2">1 Peter 1:1‑2</a></h2>
+            <div class="post-meta">
+              <p>April 26, 2025 · 1.5 min read</p>
+            </div>
+          </header>
+          <div class="post-excerpt">
+            <p>Peter addresses his letter to believers scattered throughout Asia Minor. He reminds them they were chosen according to God's foreknowledge, sanctified by the Spirit, for obedience to Jesus Christ.</p>
+          </div>
+          <a href="/1peter1-2" class="read-more">Read More</a>
+        </article>
+
+        <article class="devo animate-in">
+          <header class="devo-header">
+            <h2><a href="/why-im-starting-a-christian-blog">Why I'm Starting a Christian Blog</a></h2>
+            <div class="post-meta">
+              <p>April 23, 2025 · 2 min 36 sec read</p>
+            </div>
+          </header>
+          <div class="post-excerpt">
+            <p>In this pilot post, I explain why I've decided to start this devotional blog. I hope to encourage others in their walk with Christ through this website.</p>
+          </div>
+          <a href="/why-im-starting-a-christian-blog" class="read-more">Read More</a>
+        </article>
+        
+        <div class="no-results-message" hidden>
+          <p>No posts found matching your search. Try different keywords.</p>
         </div>
       </div>
     </section>
 
-    <section class="section topics" id="topics" aria-labelledby="topics-title">
-      <header class="section-heading section-heading--topics" data-reveal>
-        <div class="section-marker"><span>04</span><p>Ways into the archive</p></div>
-        <div class="section-heading__line">
-          <h2 id="topics-title">Explore by <em>topic</em></h2>
-          <p>No system can contain every question. These are simply a few recurring paths through the notebook.</p>
-        </div>
-      </header>
-
-      <ol class="topic-list" data-reveal>
-        <li><a href="blog.html"><sup>01</sup><span>Biblical Theology</span><em>The story Scripture tells as one whole</em><b aria-hidden="true">↗</b></a></li>
-        <li><a href="blog.html"><sup>02</sup><span>Hermeneutics</span><em>Reading carefully, in context</em><b aria-hidden="true">↗</b></a></li>
-        <li><a href="blog.html"><sup>03</sup><span>Soteriology</span><em>Grace, faith, and the work of Christ</em><b aria-hidden="true">↗</b></a></li>
-        <li><a href="blog.html"><sup>04</sup><span>Ecclesiology</span><em>The church and its calling</em><b aria-hidden="true">↗</b></a></li>
-        <li><a href="blog.html"><sup>05</sup><span>Christian Living</span><em>Truth worked into ordinary life</em><b aria-hidden="true">↗</b></a></li>
-        <li><a href="blog.html"><sup>06</sup><span>Random Thoughts</span><em>Questions that refuse to stay small</em><b aria-hidden="true">↗</b></a></li>
-      </ol>
-    </section>
-
-    <section class="interlude" aria-labelledby="steadfast-title">
-      <div class="interlude__aside" aria-hidden="true"><span>Nota bene</span><i></i><b>05</b></div>
-      <div class="interlude__body" data-reveal>
-        <p class="eyebrow">A word from the author</p>
-        <h2 id="steadfast-title">Why <em>Steadfast?</em></h2>
-        <p>This isn’t meant to be a systematic theology. It’s a record of things I notice, questions I wrestle with, connections I find, and truths I don’t want to forget.</p>
-        <a class="text-link" href="why-reviving-steadfastnguyen.html">About this blog <span aria-hidden="true">→</span></a>
+    <aside class="sidebar animate-in">
+      <div class="about-widget widget">
+        <h2>About Me</h2>
+        <a href="/about" class="read-more">Learn More</a>
       </div>
-      <p class="interlude__annotation">“Not a conclusion,<br>but a place to keep looking.”</p>
-    </section>
-
-    <figure class="scripture-quote" data-reveal>
-      <div class="scripture-quote__mark" aria-hidden="true">¶</div>
-      <blockquote>
-        <p>“Your word is a lamp to my feet<br>and a light to my path.”</p>
-      </blockquote>
-      <figcaption><span>Psalm</span> 119:105</figcaption>
-    </figure>
-
-    <section class="section archive" aria-labelledby="archive-title">
-      <header class="archive__header" data-reveal>
-        <div>
-          <p class="eyebrow">Older entries</p>
-          <h2 id="archive-title">From the archive</h2>
-        </div>
-        <a class="text-link" href="blog.html">View all writings <span aria-hidden="true">→</span></a>
-      </header>
-
-      <ol class="archive-list" data-reveal>
-        <li><a href="1thessalonians-2-1-12.html"><time datetime="2025-05-11">05.11.25</time><span>The Gentleness and Calling of the Gospel</span><em>1 Thessalonians 2:1–12</em><b aria-hidden="true">→</b></a></li>
-        <li><a href="galatians-1-1-10.html"><time datetime="2025-05-06">05.06.25</time><span>Severe Warnings Against False Gospels</span><em>Galatians 1:6–9</em><b aria-hidden="true">→</b></a></li>
-        <li><a href="1peter1-6-9.html"><time datetime="2025-04-29">04.29.25</time><span>The Tested Genuineness of Faith</span><em>1 Peter 1:6–9</em><b aria-hidden="true">→</b></a></li>
-        <li><a href="1peter1-3-5.html"><time datetime="2025-04-26">04.26.25</time><span>A Living Hope and an Eternal Inheritance</span><em>1 Peter 1:3–5</em><b aria-hidden="true">→</b></a></li>
-        <li><a href="1peter1-2.html"><time datetime="2025-04-26">04.26.25</time><span>Elect Exiles and the Work of the Trinity</span><em>1 Peter 1:1–2</em><b aria-hidden="true">→</b></a></li>
-      </ol>
-    </section>
+    </aside>
   </main>
 
-  <footer class="site-footer">
-    <div class="site-footer__top">
-      <div>
-        <a class="footer-wordmark" href="index.html">SteadfastNguyen<span>.</span></a>
-        <p>Thoughts on Scripture and theology.</p>
-      </div>
-      <nav aria-label="Footer navigation">
-        <a href="blog.html">Writings</a>
-        <a href="#scripture">Scripture</a>
-        <a href="#topics">Topics</a>
-        <a href="/scripy/">Scripy</a>
-        <a href="about.html">About</a>
-      </nav>
-    </div>
-    <div class="site-footer__bottom">
-      <p>© <span data-year>2026</span> Brandon Nguyen</p>
-      <p class="soli">Soli Deo Gloria.</p>
-      <p>Los Angeles, California</p>
+  <footer class="site-footer animate-in">
+    <div class="container">
+      <p class="copyright">&copy; 2025 Brandon Nguyen. All rights reserved.</p>
     </div>
   </footer>
 
-  <dialog class="search-dialog" aria-labelledby="search-title">
-    <div class="search-dialog__bar">
-      <p id="search-title">Search the commonplace book</p>
-      <button class="search-close" type="button" aria-label="Close search">Close</button>
-    </div>
-    <label for="site-search">Search by title, topic, or Scripture</label>
-    <input id="site-search" type="search" autocomplete="off" placeholder="Try “Galatians” or “fear”">
-    <p class="search-summary" aria-live="polite">Recent and featured writings</p>
-    <ul class="search-results" data-search-results></ul>
-  </dialog>
+  <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
+  </button>
+
+  <script>
+    // Theme toggle
+    const html = document.documentElement;
+    const toggle = document.getElementById('darkModeToggle');
+
+    // Initialize from localStorage
+    if (localStorage.getItem('darkMode') === 'false') {
+      html.classList.remove('dark');
+    } else { // Default to dark if not set or set to true
+        html.classList.add('dark');
+    }
+
+    toggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      localStorage.setItem('darkMode', html.classList.contains('dark'));
+    });
+
+    // IntersectionObserver for animations
+    document.addEventListener('DOMContentLoaded', () => {
+      // Animation setup
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) {
+        // Make all elements visible immediately without animation
+        document.querySelectorAll('.animate-in, .featured-post, .featured-devo').forEach(el => {
+          el.classList.add('visible');
+        });
+      } else {
+        // Set up observer for animation
+        const items = document.querySelectorAll('.animate-in, .featured-post, .featured-devo');
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.classList.add('visible');
+              io.unobserve(e.target);
+            }
+          });
+        }, { 
+          threshold: 0,
+          rootMargin: '0px'
+        });
+        
+        items.forEach(el => io.observe(el));
+      }
+
+      // Post Search Functionality
+      const searchInput = document.getElementById('post-search');
+      const clearButton = document.getElementById('clear-search');
+      const postsGrid = document.getElementById('posts-grid');
+      const posts = Array.from(postsGrid.querySelectorAll('.devo'));
+      const noResultsMessage = postsGrid.querySelector('.no-results-message');
+
+      // Format date for additional search patterns
+      function formatDateVariations(dateStr) {
+        // Extract date components from string like "April 29, 2025"
+        const date = new Date(dateStr);
+        if (isNaN(date)) return [dateStr]; // Return original if parsing fails
+
+        const month = date.toLocaleString('en-US', { month: 'long' }); // "April"
+        const shortMonth = date.toLocaleString('en-US', { month: 'short' }); // "Apr"
+        const numericMonth = (date.getMonth() + 1).toString().padStart(2, '0'); // "04"
+        const day = date.getDate().toString(); // "29"
+        const paddedDay = day.padStart(2, '0'); // "09"
+        const year = date.getFullYear().toString(); // "2025"
+
+        // Return array of different date formats for matching
+        return [
+          dateStr, // Original: "April 29, 2025"
+          `${month} ${day}`, // "April 29"
+          `${month} ${year}`, // "April 2025"
+          `${shortMonth} ${day}`, // "Apr 29"
+          `${numericMonth}/${paddedDay}`, // "04/29"
+          `${numericMonth}/${paddedDay}/${year}`, // "04/29/2025"
+          `${numericMonth}-${paddedDay}-${year}`, // "04-29-2025"
+          month, // "April"
+          shortMonth, // "Apr"
+          year, // "2025"
+          day, // "29"
+          numericMonth, // "04"
+        ];
+      }
+      
+      // Calculate relevance score for a post based on search query
+      function calculateRelevance(post, query) {
+        if (!query) return Infinity;
+        
+        const title = post.querySelector('.devo-header h2 a').textContent.toLowerCase();
+        const excerpt = post.querySelector('.post-excerpt')?.textContent.toLowerCase() || '';
+        const dateText = post.querySelector('.post-meta p').textContent;
+        const dateVariations = formatDateVariations(dateText.split('·')[0].trim()).map(d => d.toLowerCase());
+        
+        // Initialize scores as "not found"
+        let titleScore = Infinity;
+        let excerptScore = Infinity;
+        let dateScore = Infinity;
+        let exactTitleMatch = false;
+        let exactExcerptMatch = false;
+        let exactDateMatch = false;
+        
+        // Check for exact matches (case-insensitive)
+        if (title.includes(query)) {
+          titleScore = title.indexOf(query);
+          exactTitleMatch = title === query;
+        }
+        
+        if (excerpt.includes(query)) {
+          excerptScore = excerpt.indexOf(query);
+          exactExcerptMatch = excerpt === query;
+        }
+
+        // Check all date variations for matches
+        for (const dateStr of dateVariations) {
+          if (dateStr.includes(query)) {
+            dateScore = Math.min(dateScore, dateStr.indexOf(query));
+            exactDateMatch = dateStr === query;
+            if (exactDateMatch) break;
+          }
+        }
+        
+        // Calculate final score (lower is better)
+        // Priority order:
+        // 1. Exact title match
+        // 2. Title contains query
+        // 3. Exact date match
+        // 4. Date contains query
+        // 5. Exact excerpt match
+        // 6. Excerpt contains query
+        let score = Infinity;
+        
+        if (exactTitleMatch) {
+          score = -1000;
+        } else if (titleScore !== Infinity) {
+          score = titleScore;
+        } else if (exactDateMatch) {
+          score = 500;
+        } else if (dateScore !== Infinity) {
+          score = dateScore + 1000;
+        } else if (exactExcerptMatch) {
+          score = 2000;
+        } else if (excerptScore !== Infinity) {
+          score = excerptScore + 3000;
+        }
+        
+        return score;
+      }
+      
+      // Filter and sort posts by relevance
+      function filterAndSortPosts() {
+        const query = searchInput.value.toLowerCase().trim();
+        let matchCount = 0;
+        
+        // Get matching posts with their relevance scores
+        const matchingPosts = posts
+          .map(post => {
+            const title = post.querySelector('.devo-header h2 a').textContent.toLowerCase();
+            const excerpt = post.querySelector('.post-excerpt')?.textContent.toLowerCase() || '';
+            const dateText = post.querySelector('.post-meta p').textContent.toLowerCase();
+            const dateVariations = formatDateVariations(dateText.split('·')[0].trim()).map(d => d.toLowerCase());
+            
+            const isMatch = !query || 
+              title.includes(query) || 
+              excerpt.includes(query) || 
+              dateVariations.some(d => d.includes(query));
+            
+            return {
+              element: post,
+              isMatch,
+              relevance: isMatch ? calculateRelevance(post, query) : Infinity
+            };
+          })
+          .filter(post => post.isMatch);
+        
+        matchCount = matchingPosts.length;
+        
+        // Sort by relevance (lower score = higher relevance)
+        matchingPosts.sort((a, b) => a.relevance - b.relevance);
+        
+        // Update DOM
+        posts.forEach(post => post.style.display = 'none');
+        matchingPosts.forEach(({ element }, index) => {
+          element.style.display = '';
+          element.style.order = index; // Use CSS order for positioning
+        });
+        
+        // Show/hide no results message
+        noResultsMessage.hidden = matchCount > 0;
+        
+        // Update the ARIA live region with search results info
+        if (query && matchCount === 0) {
+          postsGrid.setAttribute('aria-label', `No posts found matching "${query}"`);
+        } else if (query) {
+          postsGrid.setAttribute('aria-label', 
+            `${matchCount} post${matchCount !== 1 ? 's' : ''} found matching "${query}", sorted by relevance`
+          );
+        } else {
+          postsGrid.removeAttribute('aria-label');
+          // Reset post order when search is cleared
+          posts.forEach(post => post.style.order = '');
+        }
+      }
+      
+      // Debounce function to limit how often the search runs
+      function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, wait);
+        };
+      }
+      
+      // Event listeners
+      searchInput.addEventListener('input', debounce(filterAndSortPosts, 150));
+      
+      clearButton.addEventListener('click', () => {
+        searchInput.value = '';
+        filterAndSortPosts();
+        searchInput.focus();
+      });
+      
+      // Support pressing Escape to clear search
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          searchInput.value = '';
+          filterAndSortPosts();
+        }
+      });
+    });
+  </script>
 </body>
 </html>
-
