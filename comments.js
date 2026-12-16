@@ -396,7 +396,7 @@ document.addEventListener('DOMContentLoaded', () => {
     commentForm.querySelector('textarea').focus();
     
     // Scroll to the form
-    commentForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    commentForm.scrollIntoView({ behavior: commentForm.dataset.scrollBehavior || 'smooth', block: 'center' });
   }
   
   // Reset reply form to normal comment mode

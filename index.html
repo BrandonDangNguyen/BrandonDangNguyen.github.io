@@ -36,6 +36,11 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   >
+  <style>
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .featured-post, .featured-devo, .featured-excerpt { opacity: 1; transform: none; will-change: auto; }
+    .devo:hover, .read-more:hover::after, .dark-mode-toggle:hover { transform: none; }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -51,7 +56,7 @@
     </div>
   </header>
   <main class="container main-grid">
-    <section class="featured-post animate-in">
+    <section class="featured-post">
       <h2 class="section-title">Featured Post</h2>
       <article class="devo featured-devo">
         <header class="devo-header">
@@ -85,7 +90,7 @@
       </div>
       <h2 class="section-title">More Posts</h2>
       <div id="posts-grid" class="posts-grid" aria-live="polite">
-        <article class="devo animate-in">
+        <article class="devo">
         <header class="devo-header">
           <h2><a href="/FearofGod">Crucifying the Fear of Man</a></h2>
           <div class="post-meta">
@@ -98,7 +103,7 @@
         <a href="/FearofGod" class="read-more">Read More</a>
       </article>
 
-        <article class="devo animate-in">
+        <article class="devo">
           <header class="devo-header">
             <h2><a href="/ephesians-3-1-13">Ephesians 3:1-13</a></h2>
             <div class="post-meta">
@@ -111,7 +116,7 @@
           <a href="/ephesians-3-1-13" class="read-more">Read More</a>
         </article>
 
-        <article class="devo animate-in">
+        <article class="devo">
           <header class="devo-header">
             <h2><a href="/1thessalonians-2-1-12">1 Thessalonians 2:1-12</a></h2>
             <div class="post-meta">
@@ -124,7 +129,7 @@
           <a href="/1thessalonians-2-1-12" class="read-more">Read More</a>
         </article>
         
-        <article class="devo animate-in">
+        <article class="devo">
           <header class="devo-header">
             <h2><a href="/galatians-1-1-10">Galatians 1:1‑10</a></h2>
             <div class="post-meta">
@@ -137,7 +142,7 @@
           <a href="/galatians-1-1-10" class="read-more">Read More</a>
         </article>
         
-        <article class="devo animate-in">
+        <article class="devo">
           <header class="devo-header">
             <h2><a href="/1peter1-6-9">1 Peter 1:6‑9</a></h2>
             <div class="post-meta">
@@ -150,7 +155,7 @@
           <a href="/1peter1-6-9" class="read-more">Read More</a>
         </article>
         
-        <article class="devo animate-in">
+        <article class="devo">
           <header class="devo-header">
             <h2><a href="/1peter1-3-5">1 Peter 1:3‑5</a></h2>
             <div class="post-meta">
@@ -163,7 +168,7 @@
           <a href="/1peter1-3-5" class="read-more">Read More</a>
         </article>
         
-        <article class="devo animate-in">
+        <article class="devo">
           <header class="devo-header">
             <h2><a href="/1peter1-2">1 Peter 1:1‑2</a></h2>
             <div class="post-meta">
@@ -176,7 +181,7 @@
           <a href="/1peter1-2" class="read-more">Read More</a>
         </article>
 
-        <article class="devo animate-in">
+        <article class="devo">
           <header class="devo-header">
             <h2><a href="/why-im-starting-a-christian-blog">Why I'm Starting a Christian Blog</a></h2>
             <div class="post-meta">
@@ -195,7 +200,7 @@
       </div>
     </section>
 
-    <aside class="sidebar animate-in">
+    <aside class="sidebar">
       <div class="about-widget widget">
         <h2>About Me</h2>
         <a href="/about" class="read-more">Learn More</a>
@@ -203,7 +208,7 @@
     </aside>
   </main>
 
-  <footer class="site-footer animate-in">
+  <footer class="site-footer">
     <div class="container">
       <p class="copyright">&copy; 2025 Brandon Nguyen. All rights reserved.</p>
     </div>
@@ -229,33 +234,7 @@
       localStorage.setItem('darkMode', html.classList.contains('dark'));
     });
 
-    // IntersectionObserver for animations
     document.addEventListener('DOMContentLoaded', () => {
-      // Animation setup
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReducedMotion) {
-        // Make all elements visible immediately without animation
-        document.querySelectorAll('.animate-in, .featured-post, .featured-devo').forEach(el => {
-          el.classList.add('visible');
-        });
-      } else {
-        // Set up observer for animation
-        const items = document.querySelectorAll('.animate-in, .featured-post, .featured-devo');
-        const io = new IntersectionObserver(entries => {
-          entries.forEach(e => {
-            if (e.isIntersecting) {
-              e.target.classList.add('visible');
-              io.unobserve(e.target);
-            }
-          });
-        }, { 
-          threshold: 0,
-          rootMargin: '0px'
-        });
-        
-        items.forEach(el => io.observe(el));
-      }
-
       // Post Search Functionality
       const searchInput = document.getElementById('post-search');
       const clearButton = document.getElementById('clear-search');

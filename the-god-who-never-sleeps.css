@@ -11,23 +11,14 @@
   font-family: 'Inter', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+html { scroll-padding-top: 110px; }
 .fear-page ::selection { background: #c6ecec; color: #0a2139; }
 .fear-page a:focus-visible, .fear-page button:focus-visible,
 .fear-page input:focus-visible, .fear-page textarea:focus-visible {
   outline: 2px solid #267b86;
   outline-offset: 6px;
 }
-.reading-progress {
-  position: fixed;
-  inset: 0 0 auto;
-  height: 3px;
-  background: var(--gold);
-  transform: scaleX(0);
-  transform-origin: left;
-  z-index: 101;
-  pointer-events: none;
-}
+
 .fear-page .site-header {
   background: #0c1b32;
   color: #f4f8fb;
@@ -108,7 +99,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
   text-align: left;
   max-width: 570px;
   cursor: text;
-  transition: color .2s, border-color .2s;
 }
 .bible-passage .greek-text { display: none; }
 .bible-passage.show-greek .english-text { display: none; }
@@ -218,35 +208,16 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
   .fear-page .main-nav a { min-height: 32px; }
   .essay-hero h1 { font-size: 44px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .fear-page *, .fear-page *::before, .fear-page *::after { animation: none !important; transition: none !important; }
-}
+.fear-page *, .fear-page *::before, .fear-page *::after { animation: none !important; transition: none !important; }
 @media print {
   .fear-page { background: white; color: black; }
-  .fear-page .site-header, .reading-progress, .comments-section, .passage-hint { display: none; }
+  .fear-page .site-header, .comments-section, .passage-hint { display: none; }
   .essay-hero, .article-body #conclusion { background: white; color: black; border: 0; padding: 0; }
   .hero-inner, .reading-layout { display: block; width: 100%; padding: 20px 0; }
   .essay-hero h1 { font-size: 42px; }
   .essay-hero h1 em, .bible-passage, .fear-page .meta, #conclusion h2, #conclusion p, #conclusion strong, #conclusion p > .latin-term:last-child { color: black; }
   .article-body p { font-size: 12pt; }
   .article-body h2 { font-size: 22pt; break-after: avoid; }
-}
-
-/* Small interaction cues complement native scrolling without scroll hijacking. */
-.fear-page .submit-comment {
-  transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
-}
-.fear-page .submit-comment:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 14px #0c1b3218;
-}
-.fear-page .submit-comment:active { transform: translateY(0); }
-.fear-page .form-group input, .fear-page .form-group textarea {
-  transition: border-color .2s ease, background-color .2s ease;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fear-page .submit-comment:hover { transform: none; }
 }
 
 /* Editorial pull quotes repeat selected sentences from the article. */
@@ -287,6 +258,14 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
   .article-body .pull-quote p { font-size: 20pt; }
 }
 
-.essay-hero .opening { font: 400 1.32rem/1.55 'Crimson Pro', Georgia, serif; max-width: 590px; margin: 0 0 26px; color: #e5f3ff; }
-.essay-hero blockquote.bible-passage { white-space: pre-wrap; font-style: normal; cursor: text; }
-@media print { .essay-hero .opening { color: black; } }
+.essay-hero h1 { margin-bottom: 0; }
+.article-body .psalm {
+  clear: both;
+  margin: 28px 0 32px;
+  border-left: 2px solid #65bdbb;
+  padding: 0 0 0 clamp(16px, 3vw, 26px);
+  color: #123956;
+  font: 400 1.5rem/1.55 'Crimson Pro', Georgia, serif;
+  white-space: pre-wrap;
+}
+@media (max-width: 600px) { .article-body .psalm { font-size: 1.35rem; } }
