@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="“Why are you cast down, O my soul?”">
+  <meta name="author" content="Brandon Nguyen">
+  <title>Meditation #2 – Brandon Nguyen</title>
+
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="images/favicon/site.webmanifest">
+  <link rel="shortcut icon" href="images/favicon/favicon.ico">
+
+  <link rel="stylesheet" href="styles.css?v=2">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400;1,600&display=swap">
+
+  <link rel="stylesheet" href="the-god-who-never-sleeps.css?v=2">
+  <style>
+    .reading-progress {
+      position: fixed;
+      inset: 0 0 auto;
+      height: 3px;
+      z-index: 1000;
+      background: var(--gold, #88dcd5);
+      transform: scaleX(0);
+      transform-origin: left;
+      pointer-events: none;
+    }
+    @media print { .reading-progress { display: none; } }
+    .article-body blockquote#conclusion { margin-top: 2rem; margin-inline: 0; }
+    #conclusion p { margin: 0 0 1rem; }
+    #conclusion cite { display: block; color: #9fe4dc; font: 600 1rem/1.5 Inter, sans-serif; text-align: right; }
+    @media print { #conclusion cite { color: black; } }
+  </style>
+</head>
+<body class="fear-page" id="top">
+  <div class="reading-progress" role="progressbar" aria-label="Reading progress" aria-valuenow="0"></div>
+  <header class="site-header">
+    <div class="container header-container"> <div class="site-title"><a href="/">Brandon Nguyen</a></div> <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li> <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="devo-full">
+      <header class="essay-hero">
+        <div class="hero-inner">
+          <div class="hero-copy">
+        <p class="meta"><time datetime="2026-12-17">December 17, 2026</time></p>
+        <h1>Meditation <em>#2</em></h1>
+          </div>
+        </div>
+      </header>
+      <div class="reading-layout">
+        <div class="article-body">
+          <section id="introduction">
+            <p>“Why are you cast down, O my soul?” The psalmist then turns to exhortation, “Hope in God; for I shall again praise him, my salvation and my God.”</p>
+            <p>If the psalmist is able to say this before the cross, how much more are we able to say these words when we have the Gospel so plainly laid out for us under the guidance of the Holy Spirit. How much more hope do we have when we know that Jesus will one day come back, just as He promised?</p>
+            <p>And not only that, but the very fact that He came down in the first place should give us so, so much hope. To grant us salvation, God became man. God with us, who can be against us!</p>
+            <p>I think it also goes to show how important it is to even question your own soul, to truly examine where your affections really lie. Whenever I’m depressed or feel hopeless, do I just stay in that rut, or am I quick to question myself “Why are you so downcast, Brandon?”</p>
+            <p>May I answer with a resounding, <strong>“Hope in God, for I shall again praise him, my salvation and my God.”</strong> When things are going sideways or not going according to my fleshly plans, may I be humbled to look upon the things that are above and continue to praise God nonetheless.</p>
+            <blockquote class="psalm"><em>“Have you realized that most of your unhappiness in life is due to the fact that you are listening to yourself instead of talking to yourself? Take those thoughts that come to you the moment you wake up in the morning. You have not originated them, but there they are, talking to you. They bring back the problem of yesterday. Somebody’s talking. Who’s talking? Your self is talking to you. Now this man’s treatment in Psalm 42 was this: instead of allowing this self to talk to him, he starts talking to himself, “Why are you cast down, O my soul?” he asks. His soul had been depressing him, crushing him. So he stands up and says: “Self, listen for a moment, I will speak to you.””</em><br>- Martyn Lloyd-Jones</blockquote>
+          </section>
+        </div>
+      </div>
+    </article>
+
+    <section class="comments-section" id="comments">
+      <h3>Comments</h3>
+      <div id="comments-container">
+        </div>
+      
+      <form id="comment-form" data-scroll-behavior="instant" class="comment-form">
+        <h4>Share Your Thoughts</h4>
+        <div class="form-group">
+          <label for="comment-name">Name</label>
+          <input type="text" id="comment-name" name="name" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label for="comment-content">Comment</label>
+          <textarea id="comment-content" name="content" rows="4" placeholder="Add a public comment..." required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="submit-comment">Post</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"> <p class="copyright">&copy; 2026 Brandon Nguyen. All rights reserved.</p> </div>
+  </footer>
+
+  
+  <script src="comments.js?v=2"></script>
+  <script>
+    (() => {
+      const bar = document.querySelector('.reading-progress');
+      const article = document.querySelector('article.devo-full');
+      let pending = false;
+      function update() {
+        pending = false;
+        const y = window.scrollY;
+        const distance = article.getBoundingClientRect().bottom + y - window.innerHeight;
+        const value = distance <= 0 ? 1 : Math.min(1, Math.max(0, y / distance));
+        bar.style.transform = 'scaleX(' + value + ')';
+        bar.setAttribute('aria-valuenow', Math.round(value * 100));
+      }
+      function schedule() {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(update);
+      }
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule);
+      window.addEventListener('pageshow', schedule);
+      if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(article);
+      update();
+    })();
+  </script>
+</body>
+</html>
