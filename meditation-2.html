@@ -39,6 +39,36 @@
     #conclusion p { margin: 0 0 1rem; }
     #conclusion cite { display: block; color: #9fe4dc; font: 600 1rem/1.5 Inter, sans-serif; text-align: right; }
     @media print { #conclusion cite { color: black; } }
+    @media screen {
+      .fear-page {
+        --background: #fff9ef;
+        --text: #342322;
+        --text-light: #735750;
+        --border: #e3cdb8;
+        --accent: #87354a;
+        --gold: #f4ca86;
+      }
+      .fear-page ::selection { background: #f7d7ae; color: #351324; }
+      .fear-page :is(a,button,input,textarea):focus-visible { outline-color: #c57945; }
+      .fear-page .site-header, .fear-page .site-footer { background: #321322; color: #f4dcc8; border-color: #633347; }
+      .fear-page .site-title a, .fear-page .main-nav a { color: #fff4e2; }
+      .essay-hero {
+        background: radial-gradient(ellipse at 85% 65%, #8f4044, transparent 68%), #321322;
+        color: #fff6e6;
+        border-color: #d49b5f;
+      }
+      .meta::before { background: #f4ca8699; }
+      .essay-hero h1 em { color: var(--gold); }
+      .article-body p { color: var(--text); }
+      .article-body strong { color: var(--accent); }
+      .article-body .psalm { color: #61263a; border-color: #bf8149; background: transparent; }
+      .fear-page .comments-section h3, .fear-page .comment-form h4 { color: #542037; }
+      .fear-page .comment-form { background: #f8ecdc; border-color: var(--border); }
+      .fear-page .form-group :is(input,textarea) { color: var(--text); background: #fffdf7; border-color: #c8a994; }
+      .fear-page .submit-comment, .fear-page .comment-avatar { background: var(--accent); color: #fff9ef; }
+      .fear-page .submit-comment:hover { background: #542037; }
+      .reading-progress { background: #d69c5c; }
+    }
   </style>
 </head>
 <body class="fear-page" id="top">
